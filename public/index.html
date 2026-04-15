@@ -35,8 +35,6 @@
     .nav-links a { font-size:0.9rem; font-weight:500; color:var(--text); transition:color 0.2s; }
     .nav-links a:hover { color:var(--accent); }
     .nav-cta { display:flex; align-items:center; gap:16px; }
-    .btn-login { font-size:0.9rem; font-weight:500; color:var(--text); padding:8px 16px; transition:color 0.2s; }
-    .btn-login:hover { color:var(--accent); }
     .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; padding:10px 24px; border-radius:8px; font-size:0.9rem; font-weight:600; transition:all 0.2s; border:none; cursor:pointer; }
     .btn-primary:hover { background:var(--accent-hover); transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,198,167,0.3); }
     .btn-secondary { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--primary); padding:10px 24px; border-radius:8px; font-size:0.9rem; font-weight:600; border:2px solid var(--border); transition:all 0.2s; cursor:pointer; }
@@ -94,7 +92,7 @@
     .product-card > p { font-size:0.95rem; color:var(--text-light); margin-bottom:24px; line-height:1.6; }
     .product-card ul { list-style:none; margin-bottom:32px; flex:1; }
     .product-card ul li { font-size:0.88rem; color:var(--text); padding:8px 0 8px 24px; position:relative; line-height:1.5; }
-    .product-card ul li::before { content:'â'; position:absolute; left:0; color:var(--accent); font-weight:700; }
+    .product-card ul li::before { content:'✓'; position:absolute; left:0; color:var(--accent); font-weight:700; }
     .product-card .btn-secondary { align-self:flex-start; margin-top:auto; }
 
     /* TESTIMONIALS */
@@ -169,12 +167,34 @@
     .faq-cta { text-align:center; margin-top:48px; }
     .faq-cta h3 { font-size:1.4rem; font-weight:700; color:var(--primary); margin-bottom:16px; }
 
-    /* CTA */
-    .cta-banner { padding:100px 48px; background:linear-gradient(135deg,#0a2540 0%,#1a3a5c 100%); text-align:center; position:relative; overflow:hidden; }
-    .cta-banner::before { content:''; position:absolute; top:-50%; left:50%; transform:translateX(-50%); width:800px; height:800px; background:radial-gradient(circle,rgba(0,198,167,0.1) 0%,transparent 70%); border-radius:50%; }
-    .cta-banner h2 { font-size:2.8rem; font-weight:800; color:#fff; margin-bottom:16px; position:relative; letter-spacing:-1px; }
-    .cta-banner p { font-size:1.1rem; color:rgba(255,255,255,0.7); margin-bottom:36px; position:relative; }
-    .cta-banner .btn-primary { position:relative; font-size:1rem; padding:14px 32px; }
+    /* CONTACT */
+    .contact-section { padding:100px 48px; background:linear-gradient(135deg,#0a2540 0%,#1a3a5c 100%); position:relative; overflow:hidden; }
+    .contact-section::before { content:''; position:absolute; top:-50%; left:50%; transform:translateX(-50%); width:800px; height:800px; background:radial-gradient(circle,rgba(0,198,167,0.1) 0%,transparent 70%); border-radius:50%; }
+    .contact-wrapper { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:64px; position:relative; z-index:1; }
+    .contact-info h2 { font-size:2.4rem; font-weight:800; color:#fff; margin-bottom:16px; letter-spacing:-1px; }
+    .contact-info > p { font-size:1.05rem; color:rgba(255,255,255,0.7); line-height:1.7; margin-bottom:32px; }
+    .contact-detail { display:flex; gap:12px; margin-bottom:20px; align-items:flex-start; }
+    .contact-detail-icon { width:40px; height:40px; background:rgba(0,198,167,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:1.1rem; flex-shrink:0; }
+    .contact-detail-text strong { display:block; color:#fff; font-size:0.9rem; margin-bottom:2px; }
+    .contact-detail-text span { color:rgba(255,255,255,0.55); font-size:0.85rem; line-height:1.5; }
+    .contact-form { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:40px; backdrop-filter:blur(10px); }
+    .contact-form h3 { font-size:1.3rem; font-weight:700; color:#fff; margin-bottom:24px; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.7); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
+    .form-group input, .form-group textarea, .form-group select { width:100%; padding:12px 16px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:#fff; font-family:inherit; font-size:0.92rem; outline:none; transition:border-color 0.2s; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,0.35); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--accent); }
+    .form-group select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.5)' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; }
+    .form-group select option { background:#1a3a5c; color:#fff; }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-submit { width:100%; margin-top:8px; }
+    .form-success { display:none; text-align:center; padding:40px 20px; }
+    .form-success.show { display:block; }
+    .form-success h3 { color:var(--accent); font-size:1.4rem; margin-bottom:12px; }
+    .form-success p { color:rgba(255,255,255,0.7); font-size:0.95rem; }
+    @media(max-width:1024px) { .contact-wrapper { grid-template-columns:1fr; gap:40px; } }
+    @media(max-width:768px) { .contact-section { padding:64px 24px; } .form-row { grid-template-columns:1fr; } }
 
     /* FOOTER */
     .footer { padding:64px 48px 32px; background:var(--bg-dark); color:rgba(255,255,255,0.6); }
@@ -212,10 +232,10 @@
       .mission-text{font-size:1.5rem}
       .stats-grid{grid-template-columns:repeat(2,1fr);gap:16px}
       .stat-card h3{font-size:2rem}
-      .impact,.mission,.products,.tools,.testimonials,.news,.faq,.cta-banner{padding:64px 24px}
+      .impact,.mission,.products,.tools,.testimonials,.news,.faq,.contact-section{padding:64px 24px}
       .footer{padding:48px 24px 24px}
       .footer-grid{grid-template-columns:1fr;gap:32px}
-      .cta-banner h2{font-size:2rem}
+      .contact-info h2{font-size:2rem}
     }
     @media(max-width:480px){
       .hero h1{font-size:1.8rem}
@@ -237,7 +257,6 @@
       <li><a href="#news">News</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="#" class="btn-login">Login</a>
       <a href="#contact" class="btn-primary">Book a Demo</a>
     </div>
     <button class="mobile-toggle" aria-label="Menu">
@@ -322,7 +341,7 @@
     </div>
     <div class="products-grid">
       <div class="product-card">
-        <div class="product-icon">â¡</div>
+        <div class="product-icon">⚡</div>
         <h3>Generation Developers</h3>
         <p>Make smarter siting and connection queue decisions across the NEM</p>
         <ul>
@@ -333,7 +352,7 @@
         <a href="#" class="btn-secondary">Learn More</a>
       </div>
       <div class="product-card">
-        <div class="product-icon">ð¢</div>
+        <div class="product-icon">🏢</div>
         <h3>Large Load Developers</h3>
         <p>Enter the NEM connection queue more efficiently and with full visibility</p>
         <ul>
@@ -344,7 +363,7 @@
         <a href="#" class="btn-secondary">Learn More</a>
       </div>
       <div class="product-card">
-        <div class="product-icon">ð</div>
+        <div class="product-icon">🔌</div>
         <h3>TNSPs &amp; AEMO</h3>
         <p>Accelerate network modelling, planning, and reliability studies</p>
         <ul>
@@ -378,7 +397,7 @@
         <h3>Prospecting Tool</h3>
         <p>Find viable connection sites faster using real-time substation capacity and upgrade cost data across all NEM regions.</p>
         <ul>
-          <li>Visualise grid capacity at every â¥66 kV substation across the NEM</li>
+          <li>Visualise grid capacity at every ≥66 kV substation across the NEM</li>
           <li>Avoid false positives before submitting a connection application</li>
           <li>Make confident, data-backed siting decisions aligned with the ISP</li>
         </ul>
@@ -480,21 +499,21 @@
     </div>
     <div class="news-grid">
       <a href="#" class="news-card">
-        <div class="news-card-image">ð°</div>
+        <div class="news-card-image">📰</div>
         <div class="news-card-body">
           <span class="news-tag">Thought Leadership</span>
           <h4>Navigating AEMO's 2026 Connection Reform: What It Means for NEM Developers</h4>
         </div>
       </a>
       <a href="#" class="news-card">
-        <div class="news-card-image">ð</div>
+        <div class="news-card-image">📊</div>
         <div class="news-card-body">
           <span class="news-tag">Market Analysis</span>
           <h4>ISP 2026: Key Takeaways for Renewable Energy Connection in the NEM</h4>
         </div>
       </a>
       <a href="#" class="news-card">
-        <div class="news-card-image">ð</div>
+        <div class="news-card-image">🔋</div>
         <div class="news-card-body">
           <span class="news-tag">Product Update</span>
           <h4>New: Battery Storage Connection Modelling Now Available Across All NEM Regions</h4>
@@ -516,11 +535,70 @@
     </div>
   </section>
 
-  <!-- CTA BANNER -->
-  <section class="cta-banner" id="contact">
-    <h2>Ready to De-Risk Your NEM Connection?</h2>
-    <p>Get transparent, AEMO-accurate grid insights for your next project.</p>
-    <a href="mailto:hello@gridcertainty.com" class="btn-primary btn-white">Book a Demo â</a>
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2>Ready to De-Risk Your NEM Connection?</h2>
+        <p>Get transparent, AEMO-accurate grid insights for your next project. Fill out the form and our team will be in touch within one business day.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">&#9993;</div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>hello@gridcertainty.com</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">&#9906;</div>
+          <div class="contact-detail-text">
+            <strong>Office</strong>
+            <span>Level 2, 11 York Street<br>Sydney NSW 2000, Australia</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form" id="contact-form-wrapper">
+        <h3>Book a Demo</h3>
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First Name</label>
+              <input type="text" id="first-name" name="first_name" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name</label>
+              <input type="text" id="last-name" name="last_name" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" placeholder="john@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Your company name" required />
+          </div>
+          <div class="form-group">
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="Generation Development">Generation Development</option>
+              <option value="Large Load / Data Centre">Large Load / Data Centre</option>
+              <option value="TNSP / Network Planning">TNSP / Network Planning</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" placeholder="Tell us about your project or questions..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit" id="submit-btn">Submit Request</button>
+        </form>
+        <div class="form-success" id="form-success">
+          <h3>Thank you!</h3>
+          <p>We've received your request and will get back to you within one business day.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -529,6 +607,7 @@
       <div class="footer-brand">
         <span class="nav-logo">Grid<span>Certainty</span></span>
         <p>Transparent, AEMO-accurate grid connection intelligence for Australia's National Electricity Market.</p>
+        <p style="margin-top:16px;font-size:0.82rem;color:rgba(255,255,255,0.4);">Level 2, 11 York Street<br>Sydney NSW 2000, Australia</p>
       </div>
       <div class="footer-col">
         <h5>Solutions</h5>
@@ -572,7 +651,7 @@
   <script>
     // Testimonials
     const testimonials = [
-      { quote: "Grid Certainty gave us the confidence to commit to our solar farm site in western NSW. Their connection cost estimates were within 3% of the final AEMO study â saving us months of uncertainty.", name: "Sarah Chen", role: "Head of Development, Solaris Renewables", initials: "SC" },
+      { quote: "Grid Certainty gave us the confidence to commit to our solar farm site in western NSW. Their connection cost estimates were within 3% of the final AEMO study — saving us months of uncertainty.", name: "Sarah Chen", role: "Head of Development, Solaris Renewables", initials: "SC" },
       { quote: "Before Grid Certainty, we were flying blind on connection costs. Now we can screen dozens of potential sites in a day and focus our investment on the ones with real grid access.", name: "James Whitfield", role: "Director of Grid Strategy, Pacific Energy Partners", initials: "JW" },
       { quote: "The ability to model different queue scenarios has been transformational for our portfolio strategy. We spotted a $15M cost blowout risk before committing to a connection application.", name: "Priya Nair", role: "VP Network Planning, AusGrid Solutions", initials: "PN" },
       { quote: "As a TNSP, we use Grid Certainty to accelerate our planning studies. What used to take our team weeks now takes hours, and the results align closely with our internal models.", name: "David Okonkwo", role: "Senior Transmission Engineer, TransGrid", initials: "DO" },
@@ -598,7 +677,7 @@
     // FAQ
     const faqs = [
       { q: "How does Grid Certainty model the NEM?", a: "We build detailed power system models aligned with AEMO's methodology, incorporating network constraints, generator dispatch, and marginal loss factors across all NEM regions. Our models replicate the outcomes you'd see in official AEMO connection studies." },
-      { q: "Which NEM regions do you cover?", a: "We cover all five NEM regions â Queensland, New South Wales, Victoria, South Australia, and Tasmania â including all transmission-connected substations at 66 kV and above." },
+      { q: "Which NEM regions do you cover?", a: "We cover all five NEM regions — Queensland, New South Wales, Victoria, South Australia, and Tasmania — including all transmission-connected substations at 66 kV and above." },
       { q: "How accurate are your connection cost estimates?", a: "Our models achieve greater than 95% accuracy when benchmarked against completed AEMO connection studies. We continuously validate our outputs against real-world study results." },
       { q: "How long does a subscription last?", a: "Subscriptions are offered on an annual basis, with flexible options for project-specific or portfolio-wide licensing. Contact us for custom arrangements." },
       { q: "What data sources do you use?", a: "We use publicly available AEMO data including network models, generation information, demand forecasts, and the Integrated System Plan (ISP), combined with proprietary analytics and transmission modelling." },
@@ -632,6 +711,32 @@
       });
     }, { threshold: 0.3 });
     observer.observe(document.getElementById('mission-text'));
+
+    // Contact form submission
+    function submitForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('contact-form');
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      const formData = new FormData(form);
+      fetch('https://formsubmit.co/ajax/ash@felixfusion.ai', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        form.style.display = 'none';
+        document.querySelector('#contact-form-wrapper h3').style.display = 'none';
+        document.getElementById('form-success').classList.add('show');
+      })
+      .catch(error => {
+        btn.textContent = 'Submit Request';
+        btn.disabled = false;
+        alert('Something went wrong. Please try again or email us at hello@gridcertainty.com');
+      });
+    }
 
     // Navbar scroll
     let lastScroll = 0;
